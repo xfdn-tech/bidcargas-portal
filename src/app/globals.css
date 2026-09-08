@@ -212,6 +212,15 @@ body {
   color: var(--brand-link);
 }
 
+.badge-warning {
+  background: color-mix(in srgb, var(--warning) 16%, var(--card));
+  color: var(--warning);
+}
+
+.ui-table-row-has-pending-bids {
+  box-shadow: inset 3px 0 0 var(--warning);
+}
+
 .table-link {
   font-size: 0.875rem;
   font-weight: 500;

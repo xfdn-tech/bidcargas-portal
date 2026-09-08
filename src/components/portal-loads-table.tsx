@@ -10,6 +10,7 @@ import type { TableSort } from "@/lib/list-query";
 type Props = {
   items: LoadRecord[];
   meta: PaginatedMeta;
+  emptyMessage?: string;
   sort: {
     pathname: string;
     current: TableSort;
@@ -17,7 +18,35 @@ type Props = {
   };
 };
 
-export function PortalLoadsTable({ items, meta, sort }: Props) {
+function LoadBidsCell({ row }: { row: LoadRecord }) {
+  const pending = row.pendingBidsCount ?? 0;
+  const total = row.bidsCount ?? 0;
+
+  if (pending > 0) {
+    return (
+      <span className="badge badge-warning">
+        {pending} {pending === 1 ? "pendente" : "pendentes"}
+      </span>
+    );
+  }
+
+  if (total > 0) {
+    return (
+      <span className="text-sm text-foreground">
+        {total} {total === 1 ? "proposta" : "propostas"}
+      </span>
+    );
+  }
+
+  return <span className="text-sm text-muted">Nenhuma</span>;
+}
+
+export function PortalLoadsTable({
+  items,
+  meta,
+  emptyMessage = "Nenhuma carga cadastrada.",
+  sort,
+}: Props) {
   const columns: DataTableColumn<LoadRecord>[] = [
     {
       id: "title",
@@ -31,6 +60,11 @@ export function PortalLoadsTable({ items, meta, sort }: Props) {
           </p>
         </div>
       ),
+    },
+    {
+      id: "bids",
+      header: "Propostas",
+      cell: (row) => <LoadBidsCell row={row} />,
     },
     {
       id: "status",
@@ -73,8 +107,13 @@ export function PortalLoadsTable({ items, meta, sort }: Props) {
         columns={columns}
         rows={items}
         rowKey={(row) => row.id}
-        emptyMessage="Nenhuma carga cadastrada."
+        emptyMessage={emptyMessage}
         getRowHref={(row) => `/portal/loads/${row.id}`}
+        getRowClassName={(row) =>
+          (row.pendingBidsCount ?? 0) > 0
+            ? "ui-table-row-has-pending-bids"
+            : undefined
+        }
         sort={sort}
       />
       {meta.totalItems > 0 ? (

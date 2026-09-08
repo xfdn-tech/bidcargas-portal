@@ -21,12 +21,15 @@ type Props = {
     sortBy?: string;
     sortDir?: string;
     status?: string;
+    bids?: string;
   }>;
 };
 
 const LOAD_STATUS_FILTER_VALUES = new Set<LoadStatus>(
   LOAD_STATUSES.map((entry) => entry.value),
 );
+
+const LOAD_BIDS_FILTER_VALUES = new Set(["pending", "any"]);
 
 function parseStatusFilter(value?: string): LoadStatus | undefined {
   if (!value) return undefined;
@@ -35,20 +38,30 @@ function parseStatusFilter(value?: string): LoadStatus | undefined {
     : undefined;
 }
 
+function parseBidsFilter(value?: string): "pending" | "any" | undefined {
+  if (!value) return undefined;
+  return LOAD_BIDS_FILTER_VALUES.has(value)
+    ? (value as "pending" | "any")
+    : undefined;
+}
+
 export default async function PortalLoadsPage({ searchParams }: Props) {
   await requirePortalUser();
   const rawParams = await searchParams;
   const listQuery = parseListQuery(rawParams);
   const statusFilter = parseStatusFilter(rawParams.status);
+  const bidsFilter = parseBidsFilter(rawParams.bids);
   const paginationParams = {
     ...toPaginationSearchParams(listQuery),
     status: statusFilter,
+    bids: bidsFilter,
   };
 
   const data = await serverApi<Paginated<LoadRecord>>("/portal/loads", {
     searchParams: {
       ...toApiListParams(listQuery),
       status: statusFilter,
+      bids: bidsFilter,
     },
   });
 
@@ -90,6 +103,16 @@ export default async function PortalLoadsPage({ searchParams }: Props) {
             </option>
           ))}
         </select>
+        <select
+          name="bids"
+          defaultValue={bidsFilter ?? ""}
+          className="input-field max-w-[14rem]"
+          aria-label="Filtrar por propostas"
+        >
+          <option value="">Todas as cargas</option>
+          <option value="pending">Com propostas pendentes</option>
+          <option value="any">Com alguma proposta</option>
+        </select>
         <button type="submit" className="btn-secondary btn-inline">
           Buscar
         </button>
@@ -98,7 +121,10 @@ export default async function PortalLoadsPage({ searchParams }: Props) {
         </Link>
       </form>
 
-      {data.meta.totalItems === 0 && !listQuery.search && !statusFilter ? (
+      {data.meta.totalItems === 0 &&
+      !listQuery.search &&
+      !statusFilter &&
+      !bidsFilter ? (
         <div className="rounded-xl border border-dashed border-border bg-surface p-8 text-center">
           <p className="text-lg font-semibold">Nenhuma carga ainda</p>
           <p className="mt-1 text-sm text-muted">
@@ -115,6 +141,13 @@ export default async function PortalLoadsPage({ searchParams }: Props) {
           <PortalLoadsTable
             items={data.items}
             meta={data.meta}
+            emptyMessage={
+              bidsFilter === "pending"
+                ? "Nenhuma carga com proposta pendente."
+                : bidsFilter === "any"
+                  ? "Nenhuma carga com proposta."
+                  : "Nenhuma carga encontrada."
+            }
             sort={{
               pathname: "/portal/loads",
               current: toTableSort(listQuery),

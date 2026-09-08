@@ -281,6 +281,8 @@ export type LoadRecord = {
   notes?: string | null;
   contacts?: LoadContactRecord[];
   myBid?: BidRecord | null;
+  bidsCount?: number;
+  pendingBidsCount?: number;
   status: LoadStatus;
   createdAt: string;
   updatedAt: string;

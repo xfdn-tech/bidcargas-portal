@@ -20,7 +20,7 @@ FROM node:20-alpine AS runner
 
 LABEL maintainer="XFDN Tech"
 LABEL description="BidCargas portal"
-LABEL version="0.0.12"
+LABEL version="0.0.13"
 
 WORKDIR /app
 

@@ -31,6 +31,7 @@ type DataTableProps<T> = {
   emptyMessage?: string;
   className?: string;
   getRowHref?: (row: T) => string | undefined;
+  getRowClassName?: (row: T) => string | undefined;
   sort?: DataTableSortConfig;
 };
 
@@ -63,6 +64,7 @@ export function DataTable<T>({
   emptyMessage = "Nenhum registro encontrado.",
   className,
   getRowHref,
+  getRowClassName,
   sort,
 }: DataTableProps<T>) {
   const { getRowProps } = useTableRowNavigation();
@@ -119,7 +121,7 @@ export function DataTable<T>({
         <tbody>
           {rows.map((row) => {
             const href = getRowHref?.(row);
-            const rowProps = getRowProps(href);
+            const rowProps = getRowProps(href, getRowClassName?.(row));
 
             return (
               <tr key={rowKey(row)} {...rowProps}>
