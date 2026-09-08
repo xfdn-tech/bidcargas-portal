@@ -44,6 +44,14 @@ export function NavIcon({ iconKey, className }: NavIconProps) {
           <path d="M5 17V8l2.5-2H16L19 8v9" />
         </svg>
       );
+    case "wallet":
+      return (
+        <svg {...props}>
+          <path d="M3 8h18v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8Z" />
+          <path d="M3 8V6a2 2 0 0 1 2-2h12l4 4" />
+          <path d="M16 14h2" />
+        </svg>
+      );
     case "clipboard":
       return (
         <svg {...props}>

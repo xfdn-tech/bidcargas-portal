@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandMark } from "@/components/brand-mark";
 import { NavIcon } from "@/components/nav-icon";
 import { cn } from "@/lib/cn";
 
@@ -13,6 +14,7 @@ const SECTIONS = [
       { id: "home", href: "/driver", label: "Painel", iconKey: "home", exactMatch: true },
       { id: "loads", href: "/driver/loads", label: "Cargas", iconKey: "package" },
       { id: "bids", href: "/driver/bids", label: "Minhas propostas", iconKey: "clipboard" },
+      { id: "finance", href: "/driver/finance", label: "Financeiro", iconKey: "wallet" },
     ],
   },
   {
@@ -45,9 +47,7 @@ export function DriverSidebar({
       )}
     >
       <div className="flex h-16 items-center gap-3 border-b border-border px-5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-brand-foreground shadow-sm">
-          <NavIcon iconKey="truck" />
-        </div>
+        <BrandMark />
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold tracking-tight">{brand}</p>
           <p className="truncate text-[11px] font-medium uppercase tracking-wider text-muted">

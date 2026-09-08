@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { BrandMark } from "@/components/brand-mark";
 import { NavIcon } from "@/components/nav-icon";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
@@ -53,9 +54,7 @@ export function PortalSidebar({
       )}
     >
       <div className="flex h-16 items-center gap-3 border-b border-border px-5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-brand-foreground shadow-sm">
-          <NavIcon iconKey="package" />
-        </div>
+        <BrandMark />
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold tracking-tight">{brand}</p>
           {subtitle ? (

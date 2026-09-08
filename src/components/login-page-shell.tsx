@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
+import { BrandMark } from "@/components/brand-mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 type LoginPageShellProps = {
@@ -26,9 +27,12 @@ export function LoginPageShell({
     >
       <section className="relative flex min-h-screen flex-col px-6 py-6 sm:px-10 lg:px-12">
         <header className="relative flex items-center justify-between">
-          <div>
-            <p className="text-sm font-semibold text-foreground">{brandName}</p>
-            <p className="text-xs text-muted">Portal BidCargas</p>
+          <div className="flex items-center gap-3">
+            <BrandMark size={44} className="h-11 w-11" />
+            <div>
+              <p className="text-sm font-semibold text-foreground">{brandName}</p>
+              <p className="text-xs text-muted">Portal BidCargas</p>
+            </div>
           </div>
           <ThemeToggle />
         </header>

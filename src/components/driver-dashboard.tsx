@@ -96,17 +96,17 @@ export function DriverDashboard({ dashboard, userName }: Props) {
               Mini financeiro
             </h2>
             <p className="text-sm text-muted">
-              Recebimentos de viagens concluídas e valores a receber de fretes
-              fechados.
+              Informe quando o valor caiu e por onde: Pix, conta corrente ou
+              crédito.
             </p>
           </div>
-          <Link href="/driver/bids?phase=completed" className="text-sm font-medium text-brand">
-            Ver concluídas
+          <Link href="/driver/finance" className="text-sm font-medium text-brand">
+            Abrir financeiro
           </Link>
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="stat-card">
+          <Link href="/driver/finance?status=received" className="stat-card">
             <p className="text-xs uppercase tracking-wide text-muted">
               Recebido no mês
             </p>
@@ -115,21 +115,21 @@ export function DriverDashboard({ dashboard, userName }: Props) {
             </p>
             <p className="mt-1 text-xs text-muted">
               {dashboard.finance.tripsCompleted === 1
-                ? "1 viagem concluída"
-                : `${dashboard.finance.tripsCompleted} viagens concluídas`}
+                ? "1 recebimento informado"
+                : `${dashboard.finance.tripsCompleted} recebimentos informados`}
             </p>
-          </div>
-          <div className="stat-card">
+          </Link>
+          <Link href="/driver/finance?status=pending" className="stat-card">
             <p className="text-xs uppercase tracking-wide text-muted">A receber</p>
             <p className="mt-2 text-2xl font-semibold tabular-nums">
               {formatMoneyFromCents(dashboard.finance.pendingReceivableCents)}
             </p>
             <p className="mt-1 text-xs text-muted">
               {dashboard.finance.tripsInProgress === 1
-                ? "1 frete fechado em andamento"
-                : `${dashboard.finance.tripsInProgress} fretes fechados em andamento`}
+                ? "1 frete aguardando você informar"
+                : `${dashboard.finance.tripsInProgress} fretes aguardando você informar`}
             </p>
-          </div>
+          </Link>
           <div className="stat-card">
             <p className="text-xs uppercase tracking-wide text-muted">
               Propostas pendentes

@@ -198,6 +198,65 @@ export type DriverDashboardKpis = {
   }>;
 };
 
+export type DriverReceiptMethod =
+  | "pix"
+  | "checking_account"
+  | "credit"
+  | "cash"
+  | "other";
+
+export type DriverFinanceStatus = "pending" | "received";
+
+export const DRIVER_RECEIPT_METHODS: Array<{
+  value: DriverReceiptMethod;
+  label: string;
+}> = [
+  { value: "pix", label: "Pix" },
+  { value: "checking_account", label: "Conta corrente" },
+  { value: "credit", label: "Crédito" },
+  { value: "cash", label: "Dinheiro" },
+  { value: "other", label: "Outro" },
+];
+
+export function receiptMethodLabel(method?: string | null) {
+  return (
+    DRIVER_RECEIPT_METHODS.find((entry) => entry.value === method)?.label ??
+    method ??
+    "—"
+  );
+}
+
+export function parseDriverFinanceStatus(value?: string): DriverFinanceStatus {
+  return value === "received" ? "received" : "pending";
+}
+
+export type DriverFinanceItem = {
+  id: string;
+  bidId: string;
+  loadId: string;
+  title: string;
+  origin: string;
+  destination: string;
+  accountName?: string | null;
+  amountCents: number;
+  freightAmountCents?: number | null;
+  loadStatus: LoadStatus;
+  method?: DriverReceiptMethod | null;
+  receivedAt?: string | null;
+  notes?: string | null;
+  received: boolean;
+  updatedAt?: string;
+};
+
+export type DriverFinancePage = {
+  status: DriverFinanceStatus;
+  summary: DriverDashboardKpis["finance"] & {
+    byMethod?: Record<DriverReceiptMethod, number>;
+  };
+  items: DriverFinanceItem[];
+  meta: PaginatedMeta;
+};
+
 export type DriverProfileRecord = {
   id: string;
   name: string;
