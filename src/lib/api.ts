@@ -24,6 +24,8 @@ export type AuthUser = {
       brandName?: string | null;
       primaryColor?: string | null;
       logoUrl?: string | null;
+      logoLightUrl?: string | null;
+      logoDarkUrl?: string | null;
     } | null;
   } | null;
 };
@@ -67,6 +69,27 @@ async function readApiResponseData(response: Response) {
 
 function throwApiError(response: Response, data: unknown): never {
   throw new ApiError(formatApiErrorMessage(data), response.status);
+}
+
+export async function apiFormData<T>(
+  path: string,
+  formData: FormData,
+  options: Omit<ApiOptions, "json" | "body"> = {},
+): Promise<T> {
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+
+  const response = await fetch(`${resolveApiUrl()}${normalizedPath}`, {
+    ...options,
+    method: options.method ?? "POST",
+    credentials: options.credentials ?? "include",
+    body: formData,
+  });
+
+  const data = await readApiResponseData(response);
+  if (!response.ok) {
+    throwApiError(response, data);
+  }
+  return data as T;
 }
 
 export async function api<T>(

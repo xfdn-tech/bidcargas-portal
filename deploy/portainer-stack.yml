@@ -21,6 +21,7 @@ services:
       NODE_ENV: production
       PORT: "3052"
       HOSTNAME: 0.0.0.0
+      PORTAL_PUBLIC_URL: ${PORTAL_PUBLIC_URL:-https://app.bidcargas.com}
       API_PROXY_TARGET: ${API_PROXY_TARGET:-http://api:3050}
     deploy:
       restart_policy:

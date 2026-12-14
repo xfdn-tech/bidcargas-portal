@@ -5,6 +5,7 @@ import { ReactNode, useState } from "react";
 import { useRouter } from "next/navigation";
 import { logout, type AuthUser } from "@/lib/api";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { AccountBrandTheme } from "@/components/account-brand-theme";
 import { PortalSidebar } from "@/components/portal-sidebar";
 import { cn } from "@/lib/cn";
 
@@ -23,6 +24,7 @@ export function AppShell({ user, children }: AppShellProps) {
     "Portal";
   const subtitle =
     user.account?.slug ?? user.impersonating?.accountSlug ?? "portal";
+  const branding = user.account?.settings ?? null;
 
   async function handleLogout() {
     try {
@@ -35,10 +37,12 @@ export function AppShell({ user, children }: AppShellProps) {
 
   return (
     <div className="flex min-h-screen bg-background">
+      <AccountBrandTheme branding={branding} />
       <div className="hidden lg:flex">
         <PortalSidebar
           brand={brand}
           subtitle={subtitle}
+          branding={branding}
           className="fixed inset-y-0 left-0 z-30"
         />
       </div>
@@ -55,6 +59,7 @@ export function AppShell({ user, children }: AppShellProps) {
       <PortalSidebar
         brand={brand}
         subtitle={subtitle}
+        branding={branding}
         className={cn(
           "fixed inset-y-0 left-0 z-50 transition-transform duration-200 lg:hidden",
           mobileNavOpen ? "translate-x-0" : "-translate-x-full",

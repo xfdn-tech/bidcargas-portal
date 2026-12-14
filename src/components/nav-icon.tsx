@@ -60,6 +60,14 @@ export function NavIcon({ iconKey, className }: NavIconProps) {
           <path d="M9 11h6M9 15h4" />
         </svg>
       );
+    case "building":
+      return (
+        <svg {...props}>
+          <path d="M4 21V9l8-4 8 4v12" />
+          <path d="M9 21V12h6v9" />
+          <path d="M9 7h.01M15 7h.01" />
+        </svg>
+      );
     case "home":
     default:
       return (

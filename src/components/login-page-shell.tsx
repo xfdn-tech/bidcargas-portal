@@ -1,34 +1,38 @@
 "use client";
 
 import { ReactNode } from "react";
-import { BrandMark } from "@/components/brand-mark";
+import { AccountBrandTheme } from "@/components/account-brand-theme";
+import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import type { AccountBranding } from "@/lib/branding-types";
 
 type LoginPageShellProps = {
   children: ReactNode;
   brandName?: string;
   primaryColor?: string;
+  branding?: AccountBranding | null;
 };
 
 export function LoginPageShell({
   children,
   brandName = "BidCargas",
   primaryColor = "#d3ff01",
+  branding = null,
 }: LoginPageShellProps) {
+  const themeBranding: AccountBranding = {
+    brandName,
+    primaryColor: branding?.primaryColor ?? primaryColor,
+    logoLightUrl: branding?.logoLightUrl ?? null,
+    logoDarkUrl: branding?.logoDarkUrl ?? branding?.logoUrl ?? null,
+  };
+
   return (
-    <div
-      className="min-h-screen bg-background lg:grid lg:min-h-screen lg:grid-cols-2"
-      style={
-        {
-          ["--brand" as string]: primaryColor,
-          ["--accent" as string]: primaryColor,
-        } as React.CSSProperties
-      }
-    >
+    <div className="min-h-screen bg-background lg:grid lg:min-h-screen lg:grid-cols-2">
+      <AccountBrandTheme branding={themeBranding} />
       <section className="relative flex min-h-screen flex-col px-6 py-6 sm:px-10 lg:px-12">
         <header className="relative flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <BrandMark size={44} className="h-11 w-11" />
+            <BrandLogo branding={themeBranding} size={44} className="h-11 w-11" alt={brandName} />
             <div>
               <p className="text-sm font-semibold text-foreground">{brandName}</p>
               <p className="text-xs text-muted">Portal BidCargas</p>

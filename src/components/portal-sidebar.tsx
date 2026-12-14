@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BrandMark } from "@/components/brand-mark";
+import { BrandLogo } from "@/components/brand-logo";
+import type { AccountBranding } from "@/lib/branding-types";
 import { NavIcon } from "@/components/nav-icon";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/cn";
@@ -12,6 +13,7 @@ import type { NavigationSection } from "@/lib/navigation-types";
 type PortalSidebarProps = {
   brand: string;
   subtitle?: string;
+  branding?: AccountBranding | null;
   onNavigate?: () => void;
   className?: string;
 };
@@ -19,6 +21,7 @@ type PortalSidebarProps = {
 export function PortalSidebar({
   brand,
   subtitle,
+  branding,
   onNavigate,
   className,
 }: PortalSidebarProps) {
@@ -54,7 +57,7 @@ export function PortalSidebar({
       )}
     >
       <div className="flex h-16 items-center gap-3 border-b border-border px-5">
-        <BrandMark />
+        <BrandLogo branding={branding} alt={brand} />
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold tracking-tight">{brand}</p>
           {subtitle ? (

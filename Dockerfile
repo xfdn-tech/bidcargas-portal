@@ -20,7 +20,7 @@ FROM node:20-alpine AS runner
 
 LABEL maintainer="XFDN Tech"
 LABEL description="BidCargas portal"
-LABEL version="0.0.14"
+LABEL version="0.0.16"
 
 WORKDIR /app
 
@@ -28,6 +28,7 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3052
 ENV HOSTNAME=0.0.0.0
+ENV PORTAL_PUBLIC_URL=https://app.bidcargas.com
 
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
